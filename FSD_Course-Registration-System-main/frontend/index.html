@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NexusEdu - A premium university course registration portal for students and administrators.">
+    <title>NexusEdu — Smart Course Registration</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ============ AUTH PAGE ============ -->
+    <section id="authSection" class="auth-page">
+        <!-- Left: Hero / Branding -->
+        <div class="auth-hero">
+            <div class="auth-hero-content">
+                <div class="brand-logo">
+                    <div class="logo-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48">
+                                    <stop offset="0%" stop-color="#7c3aed"/>
+                                    <stop offset="100%" stop-color="#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M24 4L44 16V32L24 44L4 32V16L24 4Z" fill="url(#logoGrad)" opacity="0.2"/>
+                            <path d="M24 8L40 18V30L24 40L8 30V18L24 8Z" stroke="url(#logoGrad)" stroke-width="2" fill="none"/>
+                            <path d="M24 14L34 20V28L24 34L14 28V20L24 14Z" fill="url(#logoGrad)" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <span class="brand-name">NexusEdu</span>
+                </div>
+                <h1 class="hero-title">Your Academic <br><span class="gradient-text">Journey Starts Here</span></h1>
+                <p class="hero-subtitle">Discover, register, and manage your university courses with an intelligent, beautifully designed portal.</p>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">500+</span>
+                        <span class="hero-stat-label">Courses</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">50k+</span>
+                        <span class="hero-stat-label">Students</span>
+                    </div>
+                    <div class="hero-stat-divider"></div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">98%</span>
+                        <span class="hero-stat-label">Satisfaction</span>
+                    </div>
+                </div>
+
+                <!-- Floating shapes -->
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                    <div class="shape shape-4"></div>
+                    <div class="shape shape-5"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Auth Forms -->
+        <div class="auth-form-section">
+            <div class="auth-card glass-card">
+                <div class="auth-card-header">
+                    <h2 id="authTitle">Welcome Back</h2>
+                    <p id="authSubtitle">Sign in to continue to your dashboard</p>
+                </div>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login" id="loginTab">Sign In</button>
+                    <button class="auth-tab" data-tab="register" id="registerTab">Sign Up</button>
+                    <div class="tab-indicator" id="tabIndicator"></div>
+                </div>
+
+                <form id="loginForm" class="auth-form visible">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7L13.03 12.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+                            <input type="email" id="loginEmail" placeholder="you@university.edu" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" id="loginSubmitBtn">
+                        <span class="btn-text">Sign In</span>
+                        <span class="btn-loader" style="display:none;">
+                            <span class="spinner"></span>
+                        </span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="switchToRegister">Create one</a></p>
+                </form>
+
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <input type="text" id="regName" placeholder="John Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7L13.03 12.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+                            <input type="email" id="regEmail" placeholder="you@university.edu" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                            <input type="password" id="regPassword" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="role-toggle">
+                        <span class="role-label">Register as:</span>
+                        <div class="role-switch">
+                            <input type="checkbox" id="regIsAdmin" class="role-checkbox">
+                            <label for="regIsAdmin" class="role-switch-label">
+                                <span class="role-student">Student</span>
+                                <span class="role-admin">Admin</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" id="registerSubmitBtn">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-loader" style="display:none;">
+                            <span class="spinner"></span>
+                        </span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="switchToLogin">Sign in</a></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section id="dashboardSection" class="dashboard-page" style="display:none;">
+        <!-- Top Navigation Bar -->
+        <header class="top-bar glass-card">
+            <div class="topbar-left">
+                <div class="brand-logo brand-logo-sm">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                            <defs>
+                                <linearGradient id="logoGrad2" x1="0" y1="0" x2="48" y2="48">
+                                    <stop offset="0%" stop-color="#7c3aed"/>
+                                    <stop offset="100%" stop-color="#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M24 4L44 16V32L24 44L4 32V16L24 4Z" fill="url(#logoGrad2)" opacity="0.2"/>
+                            <path d="M24 8L40 18V30L24 40L8 30V18L24 8Z" stroke="url(#logoGrad2)" stroke-width="2" fill="none"/>
+                            <path d="M24 14L34 20V28L24 34L14 28V20L24 14Z" fill="url(#logoGrad2)" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <span class="brand-name">NexusEdu</span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">JD</div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">John Doe</span>
+                        <span class="user-role-badge" id="userRoleBadge">Student</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn-logout" title="Sign Out">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-text">
+                    <h1 id="welcomeMessage">Good morning, John! 👋</h1>
+                    <p class="welcome-subtitle">Here's what's happening with your courses today.</p>
+                </div>
+                <div class="welcome-date" id="currentDate"></div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card glass-card" id="statAvailable">
+                    <div class="stat-icon stat-icon-purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="availableCount">0</span>
+                        <span class="stat-label">Available Courses</span>
+                    </div>
+                    <div class="stat-trend stat-trend-up">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+                    </div>
+                </div>
+                <div class="stat-card glass-card" id="statEnrolled">
+                    <div class="stat-icon stat-icon-cyan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 4 3 6 3s6-1 6-3v-5"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="enrolledCount">0</span>
+                        <span class="stat-label">Enrolled Courses</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-card" id="statCredits">
+                    <div class="stat-icon stat-icon-pink">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalCredits">0</span>
+                        <span class="stat-label">Total Credits</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Panel -->
+            <div id="adminPanel" class="admin-panel glass-card" style="display:none;">
+                <div class="section-header">
+                    <div class="section-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                        <h2>Admin Control Panel</h2>
+                    </div>
+                    <span class="admin-badge">Admin Access</span>
+                </div>
+                <form id="addCourseForm" class="add-course-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="courseCode">Course Code</label>
+                            <input type="text" id="courseCode" placeholder="e.g. CS101" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courseTitle">Course Title</label>
+                            <input type="text" id="courseTitle" placeholder="e.g. Data Structures" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="courseCredits">Credits</label>
+                            <input type="number" id="courseCredits" placeholder="3" required min="1" max="6">
+                        </div>
+                        <button type="submit" class="btn-add-course">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Add Course
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Main Grid: Courses + Enrollments -->
+            <div class="main-grid">
+                <!-- Available Courses -->
+                <div class="courses-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                            <h2>Course Catalog</h2>
+                        </div>
+                        <div class="search-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="courseSearch" placeholder="Search courses...">
+                        </div>
+                    </div>
+                    <div id="courseGrid" class="course-grid">
+                        <!-- Courses rendered here -->
+                    </div>
+                    <div id="noCourses" class="empty-state" style="display:none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                        <h3>No courses available</h3>
+                        <p>Courses will appear here once added by an administrator.</p>
+                    </div>
+                </div>
+
+                <!-- My Enrollments -->
+                <div class="enrollments-section glass-card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <h2>My Enrollments</h2>
+                        </div>
+                    </div>
+                    <ul id="enrollmentsList" class="enrollment-list">
+                        <!-- Enrollments rendered here -->
+                    </ul>
+                    <div id="noEnrollments" class="empty-state" style="display:none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <h3>No enrollments yet</h3>
+                        <p>Browse the catalog to enroll in courses.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>© 2026 NexusEdu — Smart Course Registration Portal</p>
+        </footer>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
